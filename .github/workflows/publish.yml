@@ -1,0 +1,57 @@
+name: Publish to NuGet
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version (must match Capfa/Capfa.csproj)
+        required: true
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate release version
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          version=$(dotnet msbuild Capfa/Capfa.csproj -getProperty:Version)
+          requested_version="${REQUESTED_VERSION:-${GITHUB_REF_NAME#v}}"
+          if [ "$requested_version" != "$version" ]; then
+            echo "::error::Release version must be $version to match Capfa/Capfa.csproj"
+            exit 1
+          fi
+
+      - name: Test
+        run: dotnet test Capfa.sln -c Release
+
+      - name: Pack
+        run: dotnet pack Capfa/Capfa.csproj -c Release --no-build -o ./artifacts/nuget
+
+      - name: NuGet login (OIDC)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "./artifacts/nuget/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

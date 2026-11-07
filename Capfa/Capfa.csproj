@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>Capfa؛ کتابخانه تولید و اعتبارسنجی کپچای فارسی برای دات‌نت ۱۰، ویندوز و لینوکس</Description>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <AssemblyVersion>2.0.0</AssemblyVersion>
+    <Version>2.0.0</Version>
+    <PackageId>Capfa</PackageId>
+    <Authors>foadabdollahi</Authors>
+    <PackageProjectUrl>https://github.com/foadabdollahi/Capfa</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/foadabdollahi/Capfa</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageTags>captcha persian farsi</PackageTags>
+    <PackageReleaseNotes>2.0.0: fixes concurrent replay of a solved captcha (security), removes non-free Latin fonts, adds loading fonts from .ttf/.otf files via settings, MIT license. Breaking: Actionj, Robot, Epilog, Scandal and Progbot fonts were removed. Full notes: https://github.com/foadabdollahi/Capfa/blob/main/CHANGELOG.md</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Include="../LICENSE" Pack="true" PackagePath="/" />
+    <EmbeddedResource Include="fonts/*.ttf" />
+    <None Update="fonts/OFL.txt" Pack="true" PackagePath="licenses/Vazirmatn-OFL.txt" />
+    <None Update="fonts/Lalezar-OFL.txt" Pack="true" PackagePath="licenses/Lalezar-OFL.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.13" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.4" />
+  </ItemGroup>
+</Project>

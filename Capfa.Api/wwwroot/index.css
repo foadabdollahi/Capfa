@@ -1,0 +1,18 @@
+body {
+    margin: 24px;
+    background: #111;
+    color: #eee;
+    font-family: Tahoma, sans-serif;
+    line-height: 1.8;
+}
+h1 { font-size: 24px; }
+.tip { display: flex; align-items: center; gap: 24px; margin: 24px 0; }
+button { font: inherit; padding: 4px 16px; cursor: pointer; }
+input { accent-color: #28b779; }
+.table-container { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { min-width: 160px; padding: 12px; border: 1px solid #444; text-align: center; }
+th { font-size: 13px; }
+td { font-size: 12px; }
+td img { display: block; margin: auto; }
+:focus-visible { outline: 3px solid #28b779; outline-offset: 3px; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capfa | کپچای فارسی</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main>
+    <h1>Capfa؛ کپچای فارسی</h1>
+    <p>حروف فارسی جداگانه و از راست به چپ خوانده می‌شوند. عبارت‌های ریاضی از چپ به راست هستند.</p>
+    <div class="tip">
+      <label><input type="checkbox" id="text-bold" checked> متن ضخیم</label>
+      <button type="button" id="regenerate">تولید دوباره</button>
+    </div>
+    <div class="table-container" role="region" aria-label="مقایسه نوع کپچا و فونت" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">نوع / فونت</th>
+            <th scope="col">وزیرمتن</th>
+            <th scope="col">لاله‌زار</th>
+          </tr>
+        </thead>
+        <tbody id="captchas"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="index.js"></script>
+</body>
+</html>
