@@ -24,7 +24,7 @@ namespace Capfa
 
             ChangeOptions(_options);
 
-            _captchaCodeGenerator = new DefaultCaptchaCodeGenerator(_options.CaptchaType);
+            _captchaCodeGenerator = new DefaultCaptchaCodeGenerator(_options.EffectiveCaptchaTypes);
             _captchaImageGenerator = new DefaultCaptchaImageGenerator();
         }
 

@@ -32,7 +32,7 @@ namespace Capfa
         /// <returns></returns>
         public CaptchaData Generate(string captchaId, int? expirySeconds = null)
         {
-            var _captchaCodeGenerator = new DefaultCaptchaCodeGenerator(CaptchaOptions.CaptchaType);
+            var _captchaCodeGenerator = new DefaultCaptchaCodeGenerator(CaptchaOptions.EffectiveCaptchaTypes);
             var _captchaImageGenerator = new DefaultCaptchaImageGenerator();
 
             var (renderText, code) = _captchaCodeGenerator.Generate(CaptchaOptions.CodeLength);

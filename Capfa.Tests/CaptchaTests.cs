@@ -135,6 +135,64 @@ public class CaptchaTests
     }
 
     [Theory]
+    [InlineData(2)]
+    [InlineData(5)]
+    public void ArithmeticUsesTwoDigitOperandsAndStaysWithinZeroToHundred(int length)
+    {
+        var generator = new DefaultCaptchaCodeGenerator(CaptchaType.ARITHMETIC);
+        var sawTwoDigits = false;
+        for (var i = 0; i < 300; i++)
+        {
+            var (text, code) = generator.Generate(length);
+            var expression = text[..^2];
+            Assert.Equal(new EvaluationEngine().Evaluate(expression).ToString(CultureInfo.InvariantCulture), code);
+            Assert.InRange(int.Parse(code, CultureInfo.InvariantCulture), 0, 100);
+            var operands = expression.Split('+', '-');
+            sawTwoDigits |= operands.Any(o => o.Length == 2 && !o.Contains('x'));
+            Assert.All(operands.Where(o => o.Contains('x')).SelectMany(o => o.Split('x')), o => Assert.Single(o));
+        }
+        Assert.True(sawTwoDigits);
+    }
+
+    [Fact]
+    public void CaptchaTypesPicksRandomlyAmongTheGivenTypes()
+    {
+        var options = new CaptchaOptions
+        {
+            CaptchaTypes = [CaptchaType.NUMBER, CaptchaType.NUMBER_FA, CaptchaType.ARITHMETIC, CaptchaType.ARITHMETIC_FA]
+        };
+        Assert.Equal("Vazirmatn", options.ImageOption.FontFamily.FamilyName);
+        var generator = new DefaultCaptchaCodeGenerator(options.CaptchaTypes);
+        var seen = new HashSet<string>();
+        for (var i = 0; i < 400; i++)
+        {
+            var (text, code) = generator.Generate(options.CodeLength);
+            var persian = text.Any(c => c >= '۰' && c <= '۹');
+            var arithmetic = text.EndsWith("=?");
+            seen.Add($"{persian}{arithmetic}");
+            if (arithmetic) Assert.Equal(1, Characters.Normalize(text).Count(c => "+-x".Contains(c)));
+            else Assert.Equal(4, text.Length);
+            Assert.InRange(int.Parse(code, CultureInfo.InvariantCulture), 0, 9999);
+        }
+        Assert.Equal(4, seen.Count);
+    }
+
+    [Fact]
+    public void CaptchaTypesBindFromConfiguration()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["CaptchaOptions:CaptchaTypes:0"] = "NUMBER_FA",
+            ["CaptchaOptions:CaptchaTypes:1"] = "ARITHMETIC",
+        }).Build();
+        var services = new ServiceCollection();
+        services.AddCaptcha(configuration);
+        using var provider = services.BuildServiceProvider();
+        var options = provider.GetRequiredService<IOptions<CaptchaOptions>>().Value;
+        Assert.Equal([CaptchaType.NUMBER_FA, CaptchaType.ARITHMETIC], options.CaptchaTypes);
+    }
+
+    [Theory]
     [InlineData("۰۱۲۳۴۵۶۷۸۹", "0123456789")]
     [InlineData("٠١٢٣٤٥٦٧٨٩", "0123456789")]
     [InlineData("كي", "کی")]
