@@ -4,8 +4,8 @@
     <Description>Capfa؛ کتابخانه تولید و اعتبارسنجی کپچای فارسی برای دات‌نت ۱۰، ویندوز و لینوکس</Description>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <AssemblyVersion>2.0.0</AssemblyVersion>
-    <Version>2.0.0</Version>
+    <AssemblyVersion>2.1.0</AssemblyVersion>
+    <Version>2.1.0</Version>
     <PackageId>Capfa</PackageId>
     <Authors>foadabdollahi</Authors>
     <PackageProjectUrl>https://github.com/foadabdollahi/Capfa</PackageProjectUrl>
@@ -14,7 +14,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageTags>captcha persian farsi</PackageTags>
-    <PackageReleaseNotes>2.0.0: fixes concurrent replay of a solved captcha (security), removes non-free Latin fonts, adds loading fonts from .ttf/.otf files via settings, MIT license. Breaking: Actionj, Robot, Epilog, Scandal and Progbot fonts were removed. Full notes: https://github.com/foadabdollahi/Capfa/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <PackageReleaseNotes>2.1.0: adds CaptchaTypes option to pick the captcha type randomly from a list; arithmetic captchas now use two-digit operands for addition/subtraction (single-digit for multiplication) with answers always between 0 and 100. Full notes: https://github.com/foadabdollahi/Capfa/blob/main/CHANGELOG.md</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <None Update="README.md" Pack="true" PackagePath="/" />

@@ -86,7 +86,7 @@ ASPNETCORE_URLS=http://0.0.0.0:8080 dotnet Capfa.Api.dll
 <div dir="ltr">
 
 ```sh
-dotnet add package Capfa --version 2.0.0
+dotnet add package Capfa --version 2.1.0
 ```
 
 </div>
@@ -249,7 +249,7 @@ img.src = `data:${response.contentType};base64,${response.imageBase64}`;
 
 ## انتشار در NuGet
 
-نسخه فعلی بسته `2.0.0` است ([تغییرات نسخه‌ها](CHANGELOG.md)) و به .NET 10 نیاز دارد. workflow در `.github/workflows/publish.yml` با تگ‌های `v*` اجرا می‌شود و فقط در صورت تطابق تگ با نسخه پروژه و موفقیت تست‌ها، بسته را منتشر می‌کند.
+نسخه فعلی بسته `2.1.0` است ([تغییرات نسخه‌ها](CHANGELOG.md)) و به .NET 10 نیاز دارد. workflow در `.github/workflows/publish.yml` با تگ‌های `v*` اجرا می‌شود و فقط در صورت تطابق تگ با نسخه پروژه و موفقیت تست‌ها، بسته را منتشر می‌کند.
 
 تنظیم اولیه اتصال GitHub به NuGet:
 
